@@ -1,0 +1,5 @@
+measurements 500
+rmse_px 0.0972256
+rmse_py 0.0853761
+rmse_vx 0.450855
+rmse_vy 0.439588

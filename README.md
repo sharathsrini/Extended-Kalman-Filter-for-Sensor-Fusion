@@ -1,5 +1,8 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="Extended Kalman Filter: Tracking a moving object by fusing lidar and radar"></p>
 
+<p align="center"><a href="https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion/actions/workflows/run.yml/badge.svg" alt="Run the filter"></a></p>
+
+
 A pedestrian or bicycle moves around a car. Lidar gives its position in metres; radar gives range, bearing and how fast it is closing in, all in polar coordinates. This filter fuses both into one estimate of position and velocity, in C++.
 
 The catch is that radar is **nonlinear**: converting range and bearing into x and y bends the bell curve. The extended filter handles that by linearising the radar model around the current estimate with a Jacobian at every step.
@@ -22,8 +25,10 @@ flowchart LR
 ### Results
 
 <table>
-<tr><td width="80%" align="center"><img src="EKF.png" width="100%" alt="Estimated path (green) against ground truth, dataset 1"><br><sub>Estimated path (green) against ground truth, dataset 1</sub></td></tr>
+<tr><td width="80%" align="center"><img src="results/ekf_track.png" width="100%" alt="EKF estimate against ground truth, lidar and radar measurements"><br><sub>Latest automated run on dataset 1: estimate (green), ground truth (grey), lidar (blue) and radar (orange)</sub></td></tr>
 </table>
+
+Every push rebuilds the filter and reruns it on dataset 1 with GitHub Actions, without the simulator. The run fails if any RMSE goes over its target, and the plot and numbers above are refreshed from it. Latest numbers: [`results/summary.md`](results/summary.md).
 
 | State | RMSE, dataset 1 | RMSE, dataset 2 | Target |
 |:--:|:--:|:--:|:--:|
@@ -40,6 +45,14 @@ cd Extended-Kalman-Filter-for-Sensor-Fusion
 ./install-ubuntu.sh          # or install-mac.sh: uWebSockets
 mkdir -p build && cd build && cmake .. && make
 ./ExtendedKF                 # then start the term 2 simulator
+```
+
+To run it without the simulator, the same way the automated run does:
+
+```bash
+sudo apt-get install libeigen3-dev
+g++ -std=c++11 -O2 -I/usr/include/eigen3 -I. ci/run_offline.cpp FusionEKF.cpp kalman_filter.cpp tools.cpp -o ekf_offline
+mkdir -p results && ./ekf_offline
 ```
 
 Input and output formats are described in [`Docs/`](Docs); sample measurements are in [`data/`](data).
