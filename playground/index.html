@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bend the radar · why radar needs an extended Kalman filter</title>
+<meta name="description" content="Drag a cyclist around a car. Radar sees an arc, the filter swaps it for a straight line, and you can watch where that goes wrong. Runs in your browser.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://sharathsrini.github.io/radar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311161e'/%3E%3Cpath d='M8 24A18 18 0 0 1 24 8' fill='none' stroke='%23ffb400' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M12 26L27 11' stroke='%236ea0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharathsrini.github.io/radar/">
+<meta property="og:title" content="Bend the radar">
+<meta property="og:description" content="Radar sees an arc. The filter swaps it for a straight line. Drag the cyclist and watch where that goes wrong.">
+<meta property="og:image" content="https://sharathsrini.github.io/radar/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A cyclist near a parked car. Radar's amber arc bends around the car while the filter's dashed blue outline stays straight.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <div class="numbers" aria-label="How the filter is doing">
+    <p class="number"><b id="off">0.0 m</b> off by</p>
+    <p class="number thinks"><b id="doubt">0.0 m</b> thinks it is off by</p>
+    <p class="number"><b id="inside">0%</b> inside its “95% sure” region</p>
+  </div>
+  <canvas id="scene" tabindex="0" role="application" aria-label="A parked car from above, with a cyclist riding around it. Arrow keys move the cyclist, Enter lets it ride on."></canvas>
+  <p class="says" id="says" role="status"></p>
+</main>
+<aside>
+  <header>
+    <h1>Bend the radar</h1>
+    <p class="intro">Radar knows distance well and direction badly, so it sees an <strong class="amber">arc</strong>. The filter swaps the arc for a <strong class="blue">straight line</strong>. <strong>Drag the cyclist</strong> and see when that matters.</p>
+  </header>
+  <section class="dials">
+    <label for="blur">Radar's angle error <output id="blur-says" for="blur">10°</output></label>
+    <input id="blur" type="range" min="0" max="4" step="1" value="3">
+    <label for="pass">Passes the car at <output id="pass-says" for="pass">4 m</output></label>
+    <input id="pass" type="range" min="0" max="4" step="1" value="3">
+  </section>
+  <section class="group">
+    <button class="switch" id="radar" role="switch" aria-checked="true">Radar<i></i></button>
+    <button class="switch" id="lidar" role="switch" aria-checked="false">Lidar<i></i></button>
+    <button class="switch wide" id="wrap" role="switch" aria-checked="true">Knows that 180° and −180° are the same<i></i></button>
+  </section>
+  <section class="charts" aria-label="The last 30 seconds">
+    <canvas id="chart" role="img" aria-label="Off by, as a white line, and thinks it is off by, as a dashed blue line."></canvas>
+    <p>Last 30 seconds: <span class="white">off by</span> and <span class="blue">thinks it is off by</span></p>
+  </section>
+  <ul class="key">
+    <li><i class="k-curve"></i>What radar really says: somewhere on this arc</li>
+    <li><i class="k-line"></i>What the filter takes it to say</li>
+    <li><i class="k-region"></i>Where the filter is 95% sure the cyclist is</li>
+  </ul>
+  <div class="quiet"><button id="pause">Pause</button><button id="again">Start over</button></div>
+  <p class="more">Each sensor reads ten times a second, and the filter runs here in your browser. <a href="https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion">How it works and where it breaks</a>.</p>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

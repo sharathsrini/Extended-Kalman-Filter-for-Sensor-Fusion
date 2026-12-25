@@ -1,26 +1,16 @@
-project(ExtendedKF)
+cmake_minimum_required(VERSION 3.16)
+project(track LANGUAGES CXX)
 
-cmake_minimum_required (VERSION 3.5)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
 
-add_definitions(-std=c++11)
+add_library(track INTERFACE)
+target_include_directories(track INTERFACE track/include)
+target_compile_features(track INTERFACE cxx_std_17)
 
-set(CXX_FLAGS "-Wall")
-set(CMAKE_CXX_FLAGS, "${CXX_FLAGS}")
-
-set(sources src/main.cpp src/tools.cpp src/FusionEKF.cpp src/kalman_filter.cpp src/tools.h src/FusionEKF.h src/kalman_filter.h)
-
-
-if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin") 
-
-include_directories(/usr/local/include)
-include_directories(/usr/local/opt/openssl/include)
-link_directories(/usr/local/lib)
-link_directories(/usr/local/opt/openssl/lib)
-link_directories(/usr/local/Cellar/libuv/1*/lib)
-
-endif(${CMAKE_SYSTEM_NAME} MATCHES "Darwin") 
-
-
-add_executable(ExtendedKF ${sources})
-
-target_link_libraries(ExtendedKF z ssl uv uWS)
+foreach(app replay experiments)
+  add_executable(${app} apps/${app}.cpp)
+  target_link_libraries(${app} PRIVATE track)
+  target_compile_options(${app} PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Werror -ffp-contract=off)
+endforeach()
