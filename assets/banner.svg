@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
   <title id="t">Extended Kalman Filter</title>
-  <desc id="d">Tracking a moving object by fusing lidar and radar</desc>
+  <desc id="d">Following a cyclist with lidar and radar</desc>
   <defs>
     <radialGradient id="g" cx="80%" cy="50%" r="60%"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#0e1116"/></radialGradient>
     <style>
@@ -30,8 +30,8 @@
   <g transform="translate(60 0)">
     <g class="fade"><circle class="dot" cx="7" cy="70" r="6" fill="#1fd17f"/><text class="k" x="22" y="75">State estimation · C++</text></g>
     <text class="t fade f2" x="0" y="140" style="font-size:50px">Extended Kalman Filter</text>
-    <text class="s fade f3" x="0" y="180">Tracking a moving object by fusing lidar and radar</text>
-    <g class="fade f4" transform="translate(0 214)"><rect x="0" width="45" height="30" rx="15" fill="#3d7bff" fill-opacity=".14" stroke="#3d7bff" stroke-opacity=".55"/><text class="c" x="9" y="20">C++</text><rect x="55" width="62" height="30" rx="15" fill="#ffb400" fill-opacity=".14" stroke="#ffb400" stroke-opacity=".55"/><text class="c" x="64" y="20">Eigen</text><rect x="127" width="62" height="30" rx="15" fill="#1fd17f" fill-opacity=".14" stroke="#1fd17f" stroke-opacity=".55"/><text class="c" x="136" y="20">CMake</text><rect x="199" width="112" height="30" rx="15" fill="#ff5c8a" fill-opacity=".14" stroke="#ff5c8a" stroke-opacity=".55"/><text class="c" x="208" y="20">uWebSockets</text></g>
+    <text class="s fade f3" x="0" y="180">Following a cyclist with lidar and radar</text>
+    <g class="fade f4" transform="translate(0 214)"><rect x="0" width="45" height="30" rx="15" fill="#3d7bff" fill-opacity=".14" stroke="#3d7bff" stroke-opacity=".55"/><text class="c" x="9" y="20">C++</text><rect x="55" width="62" height="30" rx="15" fill="#ffb400" fill-opacity=".14" stroke="#ffb400" stroke-opacity=".55"/><text class="c" x="64" y="20">C++17</text><rect x="127" width="62" height="30" rx="15" fill="#1fd17f" fill-opacity=".14" stroke="#1fd17f" stroke-opacity=".55"/><text class="c" x="136" y="20">CMake</text><rect x="199" width="112" height="30" rx="15" fill="#ff5c8a" fill-opacity=".14" stroke="#ff5c8a" stroke-opacity=".55"/><text class="c" x="208" y="20">JavaScript</text></g>
   </g>
   <g transform="translate(800 22)">
 <path d="M10 230 C80 230 90 90 130 90 S180 230 250 230" fill="none" stroke="#3d7bff" stroke-width="3" opacity=".8"/>
